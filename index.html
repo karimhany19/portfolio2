@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>أجر - Ajrr | تسبيح وأذكار</title>
+    
+    <!-- استيراد خط تجوال (Tajawal) وأميري (Amiri) من جوجل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        beige: {
+                            50: '#FDFBF7',
+                            100: '#F7F1E5',
+                            200: '#EFE4D2',
+                            300: '#E2D0B5',
+                            400: '#D0B48F',
+                        },
+                        brown: {
+                            500: '#8C6239',
+                            600: '#6F4E37',
+                            700: '#543A28',
+                            800: '#3E2A1C',
+                            900: '#2A1B12',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* منع التحديد المزعج عند النقر المتكرر السريع */
+        .no-select {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        /* تأثير الضغط الملموس للمربع */
+        .tap-box {
+            transition: transform 0.08s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+            box-shadow: 
+                0 14px 30px -6px rgba(62, 42, 28, 0.25),
+                0 4px 10px -2px rgba(62, 42, 28, 0.15),
+                inset 0 2px 3px rgba(255, 255, 255, 0.18);
+        }
+
+        .tap-box:active, .tap-box.pressed {
+            transform: scale(0.965);
+            box-shadow: 
+                0 6px 14px -4px rgba(62, 42, 28, 0.28),
+                inset 0 3px 8px rgba(42, 27, 18, 0.35);
+        }
+
+        /* تأثير تموج خفيف داخل المربع عند الضغط */
+        @keyframes rippleEffect {
+            0% {
+                transform: scale(0.6);
+                opacity: 0.45;
+            }
+            100% {
+                transform: scale(1.8);
+                opacity: 0;
+            }
+        }
+
+        .ripple-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(247, 241, 229, 0.35) 0%, rgba(247, 241, 229, 0) 70%);
+            pointer-events: none;
+            animation: rippleEffect 0.55s ease-out forwards;
+        }
+
+        /* حركة ظهور واختفاء الرسائل التحفيزية */
+        .motivation-fade {
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-beige-100 text-brown-900 min-h-screen flex flex-col justify-between items-center selection:bg-brown-600 selection:text-beige-50 overflow-x-hidden">
+
+    <!-- القسم العلوي: التوقيع والشعار -->
+    <header class="w-full max-w-md px-4 pt-3 pb-1 flex flex-col items-center text-center">
+        <!-- النص المطلوب في أعلى الموقع -->
+        <div dir="ltr" class="text-[11px] sm:text-xs font-medium tracking-wider text-brown-600/80 bg-beige-200/70 px-3 py-0.5 rounded-full border border-beige-300/60 mb-3">
+            Py Eng : Karim Hany
+        </div>
+
+        <!-- الشعار: غصن زيتون متناسق مع ألوان البني والبيج + اسم الموقع -->
+        <div class="flex items-center justify-center gap-2.5">
+            <!-- أيقونة غصن الزيتون SVG -->
+            <div class="w-10 h-10 rounded-2xl bg-beige-200/80 border border-beige-300 flex items-center justify-center shadow-sm">
+                <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار غصن الزيتون">
+                    <!-- الساق الرئيسي بلون بني دافئ -->
+                    <path d="M14 52C22 40 34 26 50 12" stroke="#6F4E37" stroke-width="2.8" stroke-linecap="round"/>
+                    <!-- أوراق الزيتون بدرجات البني والبيج الذهبي -->
+                    <path d="M23 41C17 39 14 33 16 27C22 29 25 35 23 41Z" fill="#8C6239" stroke="#543A28" stroke-width="1.2"/>
+                    <path d="M31 32C25 30 22 24 24 18C30 20 33 26 31 32Z" fill="#A67B5B" stroke="#543A28" stroke-width="1.2"/>
+                    <path d="M39 23C34 21 31 16 33 11C38 13 41 18 39 23Z" fill="#8C6239" stroke="#543A28" stroke-width="1.2"/>
+                    <path d="M27 37C33 38 38 43 37 49C31 48 26 43 27 37Z" fill="#A67B5B" stroke="#543A28" stroke-width="1.2"/>
+                    <path d="M36 27C42 28 47 33 46 39C40 38 35 33 36 27Z" fill="#8C6239" stroke="#543A28" stroke-width="1.2"/>
+                    <path d="M48 14C49 9 53 7 56 8C55 12 52 15 48 14Z" fill="#6F4E37"/>
+                    <!-- حبات زيتون صغيرة بلون بني داكن وبيج -->
+                    <ellipse cx="22" cy="45" rx="2.5" ry="3.5" transform="rotate(-25 22 45)" fill="#3E2A1C"/>
+                    <ellipse cx="42" cy="21" rx="2.2" ry="3.2" transform="rotate(-25 42 21)" fill="#3E2A1C"/>
+                </svg>
+            </div>
+
+            <!-- اسم الموقع -->
+            <div class="flex items-baseline gap-2">
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-brown-800 tracking-tight">أجر</h1>
+                <span class="text-brown-500 font-semibold text-lg">-</span>
+                <span dir="ltr" class="text-xl sm:text-2xl font-bold text-brown-600 tracking-wide">Ajrr</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي: اختيار الذكر + مربع التسبيح + الرسائل التحفيزية -->
+    <main class="w-full max-w-md px-5 flex-1 flex flex-col items-center justify-center gap-4 my-2">
+
+        <!-- قائمة اختيار الذكر بشكل بسيط وأنيق -->
+        <div class="w-full flex items-center justify-between gap-2 bg-beige-50/90 border border-beige-300 rounded-2xl p-1.5 shadow-sm">
+            <label for="dhikr-select" class="sr-only">اختر الذكر</label>
+            <select id="dhikr-select" class="w-full bg-transparent text-brown-800 font-bold text-base sm:text-lg px-3 py-2 rounded-xl focus:outline-none cursor-pointer">
+                <option value="سبحان الله">سبحان الله</option>
+                <option value="الحمد لله">الحمد لله</option>
+                <option value="لا إله إلا الله">لا إله إلا الله</option>
+                <option value="الله أكبر">الله أكبر</option>
+                <option value="أستغفر الله العظيم">أستغفر الله العظيم</option>
+                <option value="سبحان الله وبحمده، سبحان الله العظيم">سبحان الله وبحمده، سبحان الله العظيم</option>
+                <option value="اللهم صلِّ وسلم على نبينا محمد">اللهم صلِّ وسلم على نبينا محمد</option>
+                <option value="لا حول ولا قوة إلا بالله">لا حول ولا قوة إلا بالله</option>
+            </select>
+
+            <!-- أزرار التحكم الصغيرة (الصوت + تصفير العداد) -->
+            <div class="flex items-center gap-1 pl-1">
+                <!-- زر كتم/تشغيل صوت التكة -->
+                <button id="sound-toggle" type="button" title="صوت التكة" class="p-2.5 rounded-xl bg-beige-200/80 hover:bg-beige-300/70 text-brown-700 transition-colors" aria-label="تبديل الصوت">
+                    <svg id="icon-sound-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                    </svg>
+                    <svg id="icon-sound-off" class="w-5 h-5 hidden text-brown-500/60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+                    </svg>
+                </button>
+
+                <!-- زر تصفير العداد -->
+                <button id="reset-btn" type="button" title="تصفير العداد" class="p-2.5 rounded-xl bg-beige-200/80 hover:bg-beige-300/70 text-brown-700 transition-colors" aria-label="تصفير العداد">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- المربع الكبير للضغط والتسبيح -->
+        <button id="tasbih-box" type="button" class="tap-box no-select relative overflow-hidden w-full aspect-square max-w-[310px] sm:max-w-[330px] rounded-[2.25rem] bg-gradient-to-br from-brown-600 via-brown-700 to-brown-800 border-4 border-beige-300/60 flex flex-col items-center justify-between p-6 text-beige-50 cursor-pointer focus:outline-none">
+            
+            <!-- زخرفة إطار داخلي ناعم -->
+            <div class="absolute inset-2.5 rounded-[1.7rem] border border-beige-200/15 pointer-events-none"></div>
+
+            <!-- النص العلوي داخل المربع (الذكر الحالي) -->
+            <div class="z-10 mt-2 px-3 py-1 rounded-full bg-brown-900/35 border border-beige-200/15 text-beige-200 text-sm sm:text-base font-medium max-w-full truncate">
+                <span id="current-dhikr-label">سبحان الله</span>
+            </div>
+
+            <!-- عداد التسبيح الرئيسي -->
+            <div class="z-10 flex flex-col items-center justify-center my-auto">
+                <span id="counter-display" class="text-6xl sm:text-7xl font-extrabold tracking-tight text-beige-50 drop-shadow-sm tabular-nums">
+                    0
+                </span>
+                <span class="text-xs sm:text-sm text-beige-300/80 mt-2 font-medium">
+                    اضغط هنا للتسبيح
+                </span>
+            </div>
+
+            <!-- مؤشر إجمالي التسبيحات في الأسفل داخل المربع -->
+            <div class="z-10 mb-1 flex items-center gap-1.5 text-xs text-beige-300/75">
+                <span>إجمالي التسبيحات:</span>
+                <span id="total-display" class="font-bold text-beige-100 tabular-nums">0</span>
+            </div>
+        </button>
+
+        <!-- صندوق الرسائل التحفيزية المتجددة -->
+        <div class="w-full min-h-[68px] flex items-center justify-center">
+            <div id="motivation-card" class="motivation-fade w-full bg-beige-50/85 border border-beige-300/80 rounded-2xl px-4 py-3 text-center shadow-sm">
+                <p id="motivation-text" class="text-brown-700 text-sm sm:text-base font-medium leading-relaxed">
+                    «أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ»
+                </p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- الفوتر في أسفل الموقع بخط صغير جداً -->
+    <footer class="w-full py-2.5 px-4 text-center">
+        <p class="text-[11px] text-brown-600/75 font-normal">
+            صدقه جاريه لـ كريم هاني و أهله وأصحابه .
+        </p>
+    </footer>
+
+    <!-- شريط تأكيد التصفير البسيط (بديل أنيق بدون نوافذ مزعجة) -->
+    <div id="reset-toast" class="fixed bottom-12 left-1/2 -translate-x-1/2 bg-brown-800 text-beige-50 px-4 py-2.5 rounded-2xl shadow-lg border border-beige-300/30 flex items-center gap-3 text-xs sm:text-sm opacity-0 pointer-events-none transition-all duration-200 z-50">
+        <span>هل تريد تصفير العداد الحالي؟</span>
+        <button id="confirm-reset-yes" type="button" class="bg-beige-200 text-brown-900 font-bold px-3 py-1 rounded-xl hover:bg-beige-100 transition">نعم</button>
+        <button id="confirm-reset-no" type="button" class="text-beige-300 hover:text-white px-2 py-1">إلغاء</button>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. إعداد محرك الصوت (صوت التكة الواقعي)
+        // ==========================================
+        let audioCtx = null;
+        let isSoundEnabled = true;
+
+        function playClickSound() {
+            if (!isSoundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+
+                // إنشاء صوت "تكة" مسبحة خشبية دافئة وواضحة
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'triangle';
+                // تردد يبدأ عالياً وينخفض بسرعة لإعطاء إحساس النقر الملموس
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(95, now + 0.038);
+
+                gain.gain.setValueAtTime(0.45, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.045);
+
+                // إضافة لمسة نقرة خفيفة ثانية للواقعية
+                const clickOsc = audioCtx.createOscillator();
+                const clickGain = audioCtx.createGain();
+                clickOsc.type = 'sine';
+                clickOsc.frequency.setValueAtTime(1200, now);
+                clickOsc.frequency.exponentialRampToValueAtTime(300, now + 0.015);
+
+                clickGain.gain.setValueAtTime(0.2, now);
+                clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
+
+                clickOsc.connect(clickGain);
+                clickGain.connect(audioCtx.destination);
+
+                clickOsc.start(now);
+                clickOsc.stop(now + 0.02);
+            } catch (e) {
+                // تجاهل أخطاء الصوت في المتصفحات المقيدة
+            }
+        }
+
+        // ==========================================
+        // 2. الرسائل التحفيزية على التسبيح
+        // ==========================================
+        const motivationalMessages = [
+            "«أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ»",
+            "واصل الذكر، فكل تسبيحة غرسٌ لك في الجنة 🌿",
+            "«فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ»",
+            "كلمتان خفيفتان على اللسان، ثقيلتان في الميزان: سبحان الله وبحمده، سبحان الله العظيم",
+            "لا تجعل لسانك يفتر عن ذكر الله، فإن الذكر حياة القلوب",
+            "«وَالذَّاكِرِينَ اللَّهَ كَثِيرًا وَالذَّاكِرَاتِ أَعَدَّ اللَّهُ لَهُم مَّغْفِرَةً وَأَجْرًا عَظِيمًا»",
+            "أحب الكلام إلى الله أربع: سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر",
+            "استمر يا بطل، دقائق قليلة من الذكر تملأ ميزان حسناتك ✨",
+            "من قال سبحان الله وبحمده في يوم مائة مرة حُطَّت خطاياه وإن كانت مثل زبد البحر",
+            "ذكر الله يطرد الهم والغم، ويجلب الرزق والبركة في الوقت",
+            "«وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ الشَّمْسِ وَقَبْلَ غُرُوبِهَا»",
+            "ما أجمل أن يراك الله ذاكراً له في وقت غفلة الناس 🤎"
+        ];
+
+        let currentMsgIndex = 0;
+        const motivationCard = document.getElementById('motivation-card');
+        const motivationText = document.getElementById('motivation-text');
+
+        function showNextMotivation() {
+            // اختيار رسالة جديدة مختلفة عن الحالية
+            let nextIndex;
+            do {
+                nextIndex = Math.floor(Math.random() * motivationalMessages.length);
+            } while (nextIndex === currentMsgIndex && motivationalMessages.length > 1);
+            
+            currentMsgIndex = nextIndex;
+
+            // تأثير تلاشي ناعم لتحديث النص
+            motivationCard.style.opacity = '0';
+            motivationCard.style.transform = 'translateY(4px)';
+
+            setTimeout(() => {
+                motivationText.textContent = motivationalMessages[currentMsgIndex];
+                motivationCard.style.opacity = '1';
+                motivationCard.style.transform = 'translateY(0)';
+            }, 300);
+        }
+
+        // تغيير الرسالة التحفيزية تلقائياً كل 18 ثانية
+        let motivationTimer = setInterval(showNextMotivation, 18000);
+
+        // ==========================================
+        // 3. إدارة العداد وحالة التطبيق
+        // ==========================================
+        let count = parseInt(localStorage.getItem('ajrr_count') || '0', 10);
+        let totalCount = parseInt(localStorage.getItem('ajrr_total') || '0', 10);
+        let savedDhikr = localStorage.getItem('ajrr_dhikr') || 'سبحان الله';
+
+        const tasbihBox = document.getElementById('tasbih-box');
+        const counterDisplay = document.getElementById('counter-display');
+        const totalDisplay = document.getElementById('total-display');
+        const dhikrSelect = document.getElementById('dhikr-select');
+        const currentDhikrLabel = document.getElementById('current-dhikr-label');
+        const soundToggle = document.getElementById('sound-toggle');
+        const iconSoundOn = document.getElementById('icon-sound-on');
+        const iconSoundOff = document.getElementById('icon-sound-off');
+        const resetBtn = document.getElementById('reset-btn');
+        const resetToast = document.getElementById('reset-toast');
+        const confirmResetYes = document.getElementById('confirm-reset-yes');
+        const confirmResetNo = document.getElementById('confirm-reset-no');
+
+        // تهيئة القيم المحفوظة
+        dhikrSelect.value = savedDhikr;
+        currentDhikrLabel.textContent = savedDhikr;
+        counterDisplay.textContent = count;
+        totalDisplay.textContent = totalCount;
+
+        // إنشاء موجة بصرية مكان الضغط داخل المربع
+        function createRipple(e) {
+            const rect = tasbihBox.getBoundingClientRect();
+            const circle = document.createElement('span');
+            const diameter = Math.max(rect.width, rect.height) * 0.7;
+            const radius = diameter / 2;
+
+            let clientX = rect.left + rect.width / 2;
+            let clientY = rect.top + rect.height / 2;
+
+            if (e && typeof e.clientX === 'number' && e.clientX !== 0) {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${clientX - rect.left - radius}px`;
+            circle.style.top = `${clientY - rect.top - radius}px`;
+            circle.classList.add('ripple-circle');
+
+            tasbihBox.appendChild(circle);
+            setTimeout(() => circle.remove(), 600);
+        }
+
+        // دالة تنفيذ التسبيحة
+        function incrementTasbih(e) {
+            count++;
+            totalCount++;
+
+            counterDisplay.textContent = count;
+            totalDisplay.textContent = totalCount;
+
+            // حفظ في المتصفح
+            localStorage.setItem('ajrr_count', count);
+            localStorage.setItem('ajrr_total', totalCount);
+
+            // تشغيل صوت التكة
+            playClickSound();
+
+            // اهتزاز خفيف على الهواتف الذكية
+            if (navigator.vibrate) {
+                navigator.vibrate(18);
+            }
+
+            // تأثير بصري
+            createRipple(e);
+
+            // إرسال رسالة تحفيزية كل 15 تسبيحة وتجديد المؤقت
+            if (count % 15 === 0) {
+                showNextMotivation();
+                clearInterval(motivationTimer);
+                motivationTimer = setInterval(showNextMotivation, 18000);
+            }
+        }
+
+        // النقر على المربع
+        tasbihBox.addEventListener('click', (e) => {
+            incrementTasbih(e);
+        });
+
+        // دعم التسبيح بزر المسافة (Space) على لوحة المفاتيح
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && document.activeElement !== dhikrSelect) {
+                e.preventDefault();
+                tasbihBox.classList.add('pressed');
+                incrementTasbih();
+                setTimeout(() => tasbihBox.classList.remove('pressed'), 100);
+            }
+        });
+
+        // تغيير الذكر
+        dhikrSelect.addEventListener('change', (e) => {
+            const selected = e.target.value;
+            currentDhikrLabel.textContent = selected;
+            localStorage.setItem('ajrr_dhikr', selected);
+        });
+
+        // تبديل الصوت
+        soundToggle.addEventListener('click', () => {
+            isSoundEnabled = !isSoundEnabled;
+            if (isSoundEnabled) {
+                iconSoundOn.classList.remove('hidden');
+                iconSoundOff.classList.add('hidden');
+                playClickSound();
+            } else {
+                iconSoundOn.classList.add('hidden');
+                iconSoundOff.classList.remove('hidden');
+            }
+        });
+
+        // إظهار تأكيد تصفير العداد
+        let toastTimeout;
+        resetBtn.addEventListener('click', () => {
+            resetToast.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                resetToast.classList.add('opacity-0', 'pointer-events-none');
+            }, 4000);
+        });
+
+        confirmResetYes.addEventListener('click', () => {
+            count = 0;
+            counterDisplay.textContent = count;
+            localStorage.setItem('ajrr_count', '0');
+            resetToast.classList.add('opacity-0', 'pointer-events-none');
+        });
+
+        confirmResetNo.addEventListener('click', () => {
+            resetToast.classList.add('opacity-0', 'pointer-events-none');
+        });
+    </script>
+</body>
+</html>
